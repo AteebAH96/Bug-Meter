@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes: ["mongo_data:/data/db"]
+    ports: ["127.0.0.1:27017:27017"]
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:6379:6379"]
+  minio:
+    image: ghcr.io/seaweedfs/minio-compat@sha256:7dc586b4e00e8afc495471b06c704f70abe08ff97229e8b9e263c76c05f7051e
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: bugmeter-local
+      MINIO_ROOT_PASSWORD: local-only-password-change-me
+    volumes: ["seaweedfs_data:/data"]
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+volumes:
+  mongo_data:
+  seaweedfs_data:

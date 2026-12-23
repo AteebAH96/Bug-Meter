@@ -1,0 +1,7 @@
+{
+  "name": "@bug-meter/browser-scan", "version": "0.1.0", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "build": "tsc -p tsconfig.json", "lint": "tsc --noEmit -p tsconfig.json", "typecheck": "tsc --noEmit -p tsconfig.json", "test": "vitest run" },
+  "dependencies": { "@axe-core/playwright": "4.14.1", "@bug-meter/network": "workspace:*", "lighthouse": "13.9.1", "playwright": "1.66.1", "puppeteer-core": "26.3.0" },
+  "devDependencies": { "@types/node": "22.18.6" }
+}

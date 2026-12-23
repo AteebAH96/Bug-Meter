@@ -1,0 +1,14 @@
+# Decisions
+
+- Use Node.js 22 LTS as the declared minimum and pnpm workspaces for the requested TypeScript monorepo.
+- API sessions are opaque cryptographically random tokens; MongoDB stores only their SHA-256 hashes. Passwords use Argon2id.
+- Use a double-submit CSRF cookie/header on state-changing API requests, plus strict same-site cookies and exact-origin CORS.
+- Model records carry an owner ID where user ownership applies, and access routes scope queries by that owner.
+- Phase 1 starts with public project/auth foundations. Scan execution and active checks remain disabled until Phase 2 implements verification and SSRF controls.
+- Lighthouse runs in a Puppeteer-managed Chromium process behind a local pinned egress proxy; audit failures are stored as `not_verified`. The current Lighthouse release requires Node 22.19 or later, so the declared minimum was raised from 22.14.
+- Axe runs at mobile and desktop widths using WCAG 2.2 A/AA tags. Automated accessibility output is partial and does not replace manual review.
+- Phase 6 creates PDF reports on demand instead of persisting a second report artifact. Share tokens are random bearer secrets stored only as hashes, expire within 1/7/30 days at the API, and can be revoked; public report output omits evidence, selectors, screenshots, and geometry.
+- Scan comparisons require two completed scans from the same project. Issue lifecycle uses stable fingerprints; score deltas are only treated as comparable when scoring version and scan mode match.
+- Logged-in checks require verified project ownership and encrypted test credentials. AES-256-GCM uses a 32-byte key supplied outside MongoDB to both API and worker; secrets are excluded from responses and logs. Browser checks permit a single mapped login POST per test account and mapped GET routes only. Business-write tests remain `not_verified` until a staging recipe can specify safe cleanup.
+- Code scanning uses bounded ZIP upload or an unauthenticated read-only GitHub public archive endpoint. Private repositories use ZIP upload until a GitHub App with selected-repository read-only permissions is configured. ZIP content is never executed; archive metadata is preflighted for traversal, symlinks, entry count, per-file/total expansion and compression ratio. Source ZIPs are private objects and are deleted after analysis. TypeScript AST checks are heuristic and do not prove behavior in unsupported languages or frameworks.
+- Plans use server-enforced starter limits (Free 10 scans/3 projects/5 pages/1 active, Pro 100/25/25/3, Agency 500/100/50/10). Scan quota/active slots are reserved atomically in MongoDB and released idempotently by scan ID on terminal state. The first admin is bootstrapped once with environment-provided credentials; plan changes are manual and audited, with no payment provider in v1.

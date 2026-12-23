@@ -1,0 +1,6 @@
+{
+  "name": "@bug-meter/worker", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": { "dev": "tsx watch src/index.ts", "build": "tsc -p tsconfig.json", "lint": "tsc --noEmit -p tsconfig.json", "typecheck": "tsc --noEmit -p tsconfig.json", "test": "vitest run --passWithNoTests" },
+  "dependencies": { "@bug-meter/browser-scan": "workspace:*", "@bug-meter/checks": "workspace:*", "@bug-meter/code-scan": "workspace:*", "@bug-meter/data": "workspace:*", "@bug-meter/network": "workspace:*", "@bug-meter/queue": "workspace:*", "@bug-meter/shared": "workspace:*", "@bug-meter/storage": "workspace:*", "bullmq": "5.58.5", "dotenv": "16.6.1", "ioredis": "5.7.0", "mongoose": "9.13.6", "playwright": "1.66.1", "zod": "4.1.12" },
+  "devDependencies": { "@types/node": "22.18.6" }
+}
