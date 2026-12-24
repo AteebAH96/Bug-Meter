@@ -65,7 +65,7 @@ app.use((req, res, next) => {
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.get("/api/auth/csrf", (_req, res) => {
   const token = randomBytes(32).toString("base64url");
-  res.cookie(csrfCookie, token, { httpOnly: false, secure: env.COOKIE_SECURE, sameSite: "strict", path: "/", maxAge: 60 * 60 * 1000 });
+  res.cookie(csrfCookie, token, { httpOnly: false, secure: env.COOKIE_SECURE, sameSite: "none", path: "/", maxAge: 60 * 60 * 1000 });
   res.json({ csrfToken: token });
 });
 
@@ -94,7 +94,7 @@ app.get("/api/auth/me", requireSession, asyncRoute(async (req, res) => {
 
 app.post("/api/auth/logout", requireSession, asyncRoute(async (req, res) => {
   await Session.deleteOne({ ownerId: req.userId, tokenHash: hash(req.cookies[sessionCookie] as string) });
-  res.clearCookie(sessionCookie, { httpOnly: true, secure: env.COOKIE_SECURE, sameSite: "strict", path: "/" });
+  res.clearCookie(sessionCookie, { httpOnly: true, secure: env.COOKIE_SECURE, sameSite: "none", path: "/" });
   res.status(204).end();
 }));
 
@@ -529,7 +529,7 @@ async function createSession(userId: string, res: Response): Promise<void> {
   const token = randomBytes(32).toString("base64url");
   const now = new Date();
   await Session.create({ ownerId: userId, tokenHash: hash(token), expiresAt: new Date(now.getTime() + 7 * 86400000), lastSeenAt: now });
-  res.cookie(sessionCookie, token, { httpOnly: true, secure: env.COOKIE_SECURE, sameSite: "strict", path: "/", maxAge: 7 * 86400000 });
+  res.cookie(sessionCookie, token, { httpOnly: true, secure: env.COOKIE_SECURE, sameSite: "none", path: "/", maxAge: 7 * 86400000 });
 }
 
 function requireSession(req: Request, res: Response, next: NextFunction): void {
